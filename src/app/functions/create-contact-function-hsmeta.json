@@ -1,0 +1,24 @@
+{
+  "config": {
+    "endpoint": {
+      "path": "create-contact",
+      "methods": [
+        "POST"
+      ]
+    },
+    "entrypoint": "app/functions/create-contact.js",
+    "secretKeys": [
+      "NOVU_SERVER_URL",
+      "ENTRA_CLIENT_SECRET",
+      "ENTRA_CLIENT_ID",
+      "NOVU_SUBSCRIBER_ID",
+      "HUBSPOT_TOKEN",
+      "ENTRA_EXTENSION_APP_ID",
+      "ENTRA_TENANT_ID",
+      "NOVU_SECRET_KEY",
+      "NOVU_WORKFLOW_ID"
+    ]
+  },
+  "uid": "create-contact-function",
+  "type": "app-function"
+}

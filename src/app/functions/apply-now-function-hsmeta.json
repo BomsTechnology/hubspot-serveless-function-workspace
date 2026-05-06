@@ -1,0 +1,20 @@
+{
+  "config": {
+    "endpoint": {
+      "path": "apply-now",
+      "methods": [
+        "POST"
+      ]
+    },
+    "entrypoint": "app/functions/apply-now.js",
+    "secretKeys": [
+      "NOVU_SERVER_URL",
+      "NOVU_SUBSCRIBER_ID",
+      "HUBSPOT_TOKEN",
+      "NOVU_SECRET_KEY",
+      "NOVU_WORKFLOW_ID"
+    ]
+  },
+  "uid": "apply-now-function",
+  "type": "app-function"
+}

@@ -1,0 +1,28 @@
+{
+  "config": {
+    "auth": {
+      "type": "static",
+      "optionalScopes": [],
+      "requiredScopes": [
+        "crm.objects.users.write",
+        "hubdb",
+        "crm.objects.contacts.write",
+        "content",
+        "crm.objects.contacts.read",
+        "crm.objects.users.read"
+      ],
+      "conditionallyRequiredScopes": []
+    },
+    "name": "Bwalk Serverless Function App",
+    "description": "Bwalk Serverless Function App to handle serverless functions",
+    "isUserLevel": false,
+    "distribution": "PRIVATE",
+    "permittedUrls": {
+      "img": [],
+      "fetch": [],
+      "iframe": []
+    }
+  },
+  "uid": "bwalk-serverless-function-app",
+  "type": "app"
+}

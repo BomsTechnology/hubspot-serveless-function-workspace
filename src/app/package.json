@@ -1,0 +1,4 @@
+{
+    "name": "bwalk",
+    "workspaces": ["functions", "packages/*"]
+}
