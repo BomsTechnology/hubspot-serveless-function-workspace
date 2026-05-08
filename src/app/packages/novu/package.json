@@ -4,6 +4,6 @@
     "version": "1.0.0",
     "main": "index.js",
     "dependencies": {
-        
+        "@novu/api": "^3.15.0"
     }
 }

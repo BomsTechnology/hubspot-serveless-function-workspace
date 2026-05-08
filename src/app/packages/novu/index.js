@@ -1,37 +1,42 @@
 const { Novu } = require('@novu/api');
 
-function getNovu () {
+function createNovuClient() {
     const secretKey = process.env.NOVU_SECRET_KEY;
-    if (!secretKey) return null;
-    const serverURL = process.env.NOVU_SERVER_URL;
+    if (!secretKey) throw new Error('NOVU_SECRET_KEY_MISSING');
+
     const options = { secretKey };
-    if (serverURL && serverURL.trim() !== '') {
-        options.serverURL = serverURL.trim();
-    }
+    const serverURL = process.env.NOVU_SERVER_URL?.trim();
+    if (serverURL) options.serverURL = serverURL;
+
     return new Novu(options);
 }
 
-async function notify({ workflowId, subscriberId, payload = {}, logPrefix = '[Hubspot Serverless Function]' }) {
-    if (!workflowId || !subscriberId) {
-        console.warn(`${logPrefix} - Novu deactivated: NOVU_WORKFLOW_ID or NOVU_SUBSCRIBER_ID are missing`);
-        return { ok: false, skipped: true };
+async function notify({ workflowId, subscribers, payload = {}, logPrefix = '[Hubspot Serverless Function]', transactionId = null }) {
+    if (!workflowId || !subscribers?.[0]?.subscriberId) {
+        throw new Error('NOVU_WORKFLOW_ID_OR_NOVU_SUBSCRIBER_MISSING');
     }
-    const novu = getNovu();
-    if (!novu) {
-        console.warn(`${logPrefix} - Novu deactivated: NOVU_SECRET_KEY is missing`);
-        return { ok: false, skipped: true };
-    }
+
+    const novu = createNovuClient();
+
     try {
-        await novu.trigger({
-            workflowId,
-            to: { subscriberId },
-            payload,
-        });
-        return { ok: true };
+        await novu.trigger({ workflowId, to: subscribers, payload, transactionId });
     } catch (err) {
-        const msg = err?.message || String(err);
-        console.error(`${logPrefix} trigger failed:`, msg);
-        return { ok: false, error: msg };
+        console.error(`${logPrefix} trigger failed:`, err?.message ?? String(err));
+        throw new Error('NOVU_TRIGGER_FAILED');
     }
 }
-module.exports = { getNovu, notify };
+
+async function notifyUser(subscribers, payload, workflowId, transactionId = '', logPrefix = '[Hubspot Serverless Function]') {
+    return notify({ workflowId, subscribers, payload, logPrefix, transactionId});
+}
+
+async function notifyError(message, logPrefix = '[Hubspot Serverless Function]') {
+    return notify({
+        workflowId:  process.env.NOVU_WORKFLOW_ID,
+        subscribers: [{ subscriberId: process.env.NOVU_SUBSCRIBER_ID }],
+        payload:     { message },
+        logPrefix,
+    });
+}
+
+module.exports = { createNovuClient, notify, notifyUser, notifyError };
