@@ -12,8 +12,9 @@
         "sso"
     ],
     "dependencies": {
-        "@hubspot/api-client": "^7.0.1",
         "axios": "^1.6.0",
-        "@novu/api": "^3.15.0"
+        "@novu/api": "^3.15.0",
+        "@bwalk/utils": "1.0.0",
+        "@bwalk/novu": "1.0.0"
     }
 }

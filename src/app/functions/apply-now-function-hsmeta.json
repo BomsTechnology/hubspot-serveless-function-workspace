@@ -12,7 +12,8 @@
       "NOVU_SUBSCRIBER_ID",
       "HUBSPOT_TOKEN",
       "NOVU_SECRET_KEY",
-      "NOVU_WORKFLOW_ID"
+      "NOVU_WORKFLOW_ID",
+      "RECAPTCHA_SECRET_KEY"
     ]
   },
   "uid": "apply-now-function",
